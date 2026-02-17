@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Master - Challenge Your Knowledge</title>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+
+<body>
+  <div class="app-container">
+    <!-- Welcome Screen -->
+    <div id="welcomeScreen" class="screen active">
+      <div class="welcome-content">
+        <h1 class="app-title">
+          <span class="gradient-text">Quiz Master</span>
+        </h1>
+        <p class="app-subtitle">Challenge Your Knowledge Across Multiple Categories</p>
+
+        <div class="category-grid">
+          <div class="category-card" data-category="generalKnowledge">
+            <div class="category-icon">🌍</div>
+            <h3 class="category-name">General Knowledge</h3>
+            <p class="category-description">Test your worldly wisdom</p>
+            <div class="category-stats">10 Questions</div>
+          </div>
+
+          <div class="category-card" data-category="science">
+            <div class="category-icon">🔬</div>
+            <h3 class="category-name">Science</h3>
+            <p class="category-description">Explore the wonders of science</p>
+            <div class="category-stats">10 Questions</div>
+          </div>
+
+          <div class="category-card" data-category="technology">
+            <div class="category-icon">💻</div>
+            <h3 class="category-name">Technology</h3>
+            <p class="category-description">Master the digital world</p>
+            <div class="category-stats">10 Questions</div>
+          </div>
+
+          <div class="category-card" data-category="history">
+            <div class="category-icon">📚</div>
+            <h3 class="category-name">History</h3>
+            <p class="category-description">Journey through time</p>
+            <div class="category-stats">10 Questions</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div id="quizScreen" class="screen">
+      <div class="quiz-container">
+        <div class="quiz-header">
+          <div class="quiz-info">
+            <span class="category-badge" id="currentCategory"></span>
+            <span class="difficulty-badge" id="currentDifficulty"></span>
+          </div>
+          <div class="timer-container">
+            <svg class="timer-svg" viewBox="0 0 100 100">
+              <circle class="timer-circle-bg" cx="50" cy="50" r="45"></circle>
+              <circle class="timer-circle" cx="50" cy="50" r="45" id="timerCircle"></circle>
+            </svg>
+            <span class="timer-text" id="timer">30</span>
+          </div>
+        </div>
+
+        <div class="progress-container">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressBar"></div>
+          </div>
+          <div class="progress-text">
+            Question <span id="currentQuestion">1</span> of <span id="totalQuestions">10</span>
+          </div>
+        </div>
+
+        <div class="question-container">
+          <h2 class="question-text" id="questionText"></h2>
+        </div>
+
+        <div class="options-container" id="optionsContainer">
+          <!-- Options will be dynamically inserted -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Results Screen -->
+    <div id="resultsScreen" class="screen">
+      <div class="results-content">
+        <div class="results-header">
+          <div class="trophy-animation">🏆</div>
+          <h1 class="results-title">Quiz Complete!</h1>
+        </div>
+
+        <div class="score-display">
+          <div class="score-circle">
+            <svg viewBox="0 0 200 200">
+              <circle class="score-bg" cx="100" cy="100" r="90"></circle>
+              <circle class="score-progress" cx="100" cy="100" r="90" id="scoreCircle"></circle>
+            </svg>
+            <div class="score-content">
+              <div class="score-number" id="scoreNumber">0</div>
+              <div class="score-label">Score</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="results-stats">
+          <div class="stat-item">
+            <div class="stat-icon correct-icon">✓</div>
+            <div class="stat-value" id="correctAnswers">0</div>
+            <div class="stat-label">Correct</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon incorrect-icon">✗</div>
+            <div class="stat-value" id="incorrectAnswers">0</div>
+            <div class="stat-label">Incorrect</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon time-icon">⏱</div>
+            <div class="stat-value" id="totalTime">0</div>
+            <div class="stat-label">Time Taken</div>
+          </div>
+        </div>
+
+        <div class="results-message" id="resultsMessage"></div>
+
+        <div class="results-actions">
+          <button class="btn btn-primary" id="playAgainBtn">
+            <span>Play Again</span>
+          </button>
+          <button class="btn btn-secondary" id="changeCategory">
+            <span>Change Category</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="scripts/questions.js"></script>
+  <script src="scripts/app.js"></script>
+</body>
+
+</html>

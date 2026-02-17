@@ -1,5 +1,7 @@
 # 🎯 Quiz Master - Electron Desktop Quiz Application
 
+**Built with love with the help of CipherSchools**
+
 A beautiful, cross-platform desktop quiz application built with ElectronJS featuring multiple categories, timed questions, and an engaging modern UI.
 
 ![Quiz Master](https://img.shields.io/badge/Electron-v28.0.0-blue)

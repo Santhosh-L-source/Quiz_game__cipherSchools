@@ -25,8 +25,10 @@ function createWindow() {
     mainWindow.show();
   });
 
-  // Open DevTools in development mode
-  mainWindow.webContents.openDevTools();
+  // Open DevTools only in development mode (not in packaged app)
+  if (!app.isPackaged) {
+    mainWindow.webContents.openDevTools();
+  }
 
   mainWindow.on('closed', () => {
     mainWindow = null;

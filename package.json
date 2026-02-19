@@ -1,11 +1,13 @@
 {
-  "name": "electron-quiz-app",
+  "name": "quiz-master",
   "version": "1.0.0",
   "description": "A cross-platform desktop quiz application built with Electron",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "dev": "electron . --reload"
+    "dev": "electron . --reload",
+    "dist": "electron-builder --win",
+    "dist:all": "electron-builder -mwl"
   },
   "keywords": [
     "electron",
@@ -15,7 +17,43 @@
   ],
   "author": "CipherSchools",
   "license": "MIT",
+  "build": {
+    "appId": "com.cipherschools.quizmaster",
+    "productName": "Quiz Master",
+    "copyright": "Copyright © 2025 CipherSchools",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "styles/**/*",
+      "scripts/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Quiz Master"
+    }
+  },
   "devDependencies": {
-    "electron": "^28.0.0"
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1"
   }
 }
